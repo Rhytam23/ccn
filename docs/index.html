@@ -28,14 +28,14 @@
   <h1>GPU-accelerated hybrid QEC decoding</h1>
   <p class="sub">A hybrid pipeline: a pre-decoder clears the easy, local part of the syndrome; only the residual reaches the global decoder
   (MWPM for the surface code, BP+OSD for qLDPC and for the experimental Ising pipeline). Every number below is measured by the benchmark harness in this repo; rows where the GPU is slower than the CPU are shown on purpose.</p>
-  <div class="card"><b>Run:</b> <select id="run"></select><span id="meta" class="note"></span></div>
+  <div class="card"><b>Run:</b> <select id="run" aria-label="Benchmark run"></select><span id="meta" class="note"></span></div>
 </header>
 <main>
   <div class="warn note" id="honesty"></div>
   <div class="card" id="summary" style="display:none"><b id="sum_title"></b><div id="sum_body"></div><div class="note">Throughput ratio = GPU shots/s &divide; CPU-baseline shots/s, measured on the same shots in the same session (&gt;1: GPU faster, &lt;1: GPU slower). Batch throughput only, not latency; see the latency table for single-shot numbers.</div></div>
 
   <h2>Surface code (circuit-level noise, Stim)</h2>
-  <div class="card">Distance <select id="d"></select> <span class="note">Latency table and curves update with the selection.</span></div>
+  <div class="card"><label for="d">Distance</label> <select id="d"></select> <span class="note">Latency table and curves update with the selection.</span></div>
   <div class="card"><div id="frontier"></div><div class="note">Each point compares identical shots to PyMatching. This is a measured trade-off, not a proven optimal frontier; error-count differences have sampling uncertainty.</div></div>
   <div class="row">
     <div class="card"><div id="ler"></div></div>
